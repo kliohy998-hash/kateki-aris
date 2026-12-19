@@ -32,11 +32,19 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build arm64 debug APK
-        run: ./gradlew --no-configuration-cache :app:assembleDebug
+      - name: Generate ephemeral CI signing key (discarded after this run)
+        run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/aris-ci.jks" -storepass aris-ci-only -keypass aris-ci-only -alias aris -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Aris CI, O=Aris, C=BR"
+          echo "KATEKI_KEYSTORE_PATH=$RUNNER_TEMP/aris-ci.jks" >> "$GITHUB_ENV"
+      - name: Build arm64 release APK
+        env:
+          KATEKI_KEYSTORE_PASSWORD: aris-ci-only
+          KATEKI_KEY_ALIAS: aris
+          KATEKI_KEY_PASSWORD: aris-ci-only
+        run: ./gradlew --no-configuration-cache :app:assembleRelease
       - name: Upload arm64 APK
         uses: actions/upload-artifact@v4
         with:
-          name: aris-arm64-debug-apk
-          path: app/build/outputs/apk/debug/**/app-*.apk
+          name: aris-arm64-release-apk
+          path: app/build/outputs/apk/release/**/app-*.apk
           if-no-files-found: error

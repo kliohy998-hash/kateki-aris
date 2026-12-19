@@ -15,9 +15,14 @@ atribuição é preservada. SHA-256 do `LICENSE` do upstream:
 - Nome visível do app `Kateki` → `Aris` (`app_name`).
 - Versão `2.3.0-aris1`, versionCode 36.
 - Build somente `arm64-v8a` (splits ABI), para o APK do A32 ser menor.
-- Workflow próprio `.github/workflows/aris-build.yml` que compila o APK debug
-  arm64 no GitHub Actions e o publica como artefato. Nenhum segredo do upstream
-  (chave de assinatura de release) é usado nem copiado.
+- Workflow próprio `.github/workflows/aris-build.yml` que compila o APK release
+  arm64 minificado no GitHub Actions e o publica como artefato, assinado com uma
+  chave temporária gerada só nesse CI e descartada ao fim da corrida (por isso a
+  assinatura muda a cada build: instalar um build novo por cima de um anterior
+  exige desinstalar o anterior). Nenhum segredo do upstream (chave de assinatura
+  de release) é usado nem copiado. Antes desse release houve um build debug
+  arm64 de conferência (67 MB, sem minificação), substituído por este release
+  bem menor para caber com folga no A32.
 
 ## O que foi mantido como está (honestidade)
 
