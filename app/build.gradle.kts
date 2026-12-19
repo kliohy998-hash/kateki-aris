@@ -10,8 +10,8 @@ android {
 
     defaultConfig {
         applicationId = "dev.antomanc.kateki"
-        versionCode = 35
-        versionName = "2.3.0"
+        versionCode = 36
+        versionName = "2.3.0-aris1"
         // Open Food Facts asks apps for a contact in the User-Agent. It comes from the builder's
         // ~/.gradle/gradle.properties (kateki.offContact=...), never from the repository.
         val offContact = providers.gradleProperty("kateki.offContact").orElse("").get()
@@ -24,6 +24,16 @@ android {
 
     androidResources {
         localeFilters += listOf("en", "it", "es", "fr", "de", "pt-rBR")
+    }
+
+    // Aris build for the Galaxy A32: ship only the arm64-v8a split.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a")
+            isUniversalApk = false
+        }
     }
 
     // Release signing comes from the environment: the release workflow decodes the keystore from the
