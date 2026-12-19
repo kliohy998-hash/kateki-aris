@@ -14,6 +14,9 @@ atribuição é preservada. SHA-256 do `LICENSE` do upstream:
   opt-in e só existe no Android 16+, portanto fica inativo no A32.
 - Nome visível do app `Kateki` → `Aris` (`app_name`).
 - Versão `2.3.0-aris1`, versionCode 36.
+- Uma regra `-dontwarn com.google.j2objc.annotations.ReflectionSupport` em
+  `app/proguard-rules.pro`: classe opcional do Guava ausente no Android que o
+  R8 apontou como faltante ao minificar o release braço `aris`.
 - Build somente `arm64-v8a` (splits ABI), para o APK do A32 ser menor.
 - Workflow próprio `.github/workflows/aris-build.yml` que compila o APK release
   arm64 minificado no GitHub Actions e o publica como artefato, assinado com uma
